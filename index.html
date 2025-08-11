@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Change Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>API Change Tracker</h1>
+            <p class="header__subtitle">Monitor API endpoints for changes and integrate with your pipelines</p>
+        </header>
+
+        <!-- Main Interface -->
+        <main class="main">
+            <!-- API Input Section -->
+            <section class="card mb-24">
+                <div class="card__body">
+                    <h2 class="section-title">API Configuration</h2>
+                    <form id="configForm">
+                        <div class="form-group">
+                            <label for="apiUrl" class="form-label">API Endpoint URL</label>
+                            <input 
+                                type="url" 
+                                id="apiUrl" 
+                                class="form-control" 
+                                placeholder="Enter API endpoint URL (e.g., https://api.example.com/data)"
+                                value="https://jsonplaceholder.typicode.com/posts/1"
+                            >
+                            <div class="url-error" id="urlError"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="monitoringInterval" class="form-label">Monitoring Interval</label>
+                            <select id="monitoringInterval" class="form-control">
+                                <option value="30">30 seconds</option>
+                                <option value="60" selected>1 minute</option>
+                                <option value="120">2 minutes</option>
+                                <option value="300">5 minutes</option>
+                            </select>
+                        </div>
+
+                        <div class="controls">
+                            <button type="button" id="startBtn" class="btn btn--primary">Start Monitoring</button>
+                            <button type="button" id="stopBtn" class="btn btn--secondary" disabled>Stop Monitoring</button>
+                            <button type="button" id="testBtn" class="btn btn--outline">Test Connection</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Status Section -->
+            <section class="card mb-24">
+                <div class="card__body">
+                    <h2 class="section-title">Monitoring Status</h2>
+                    <div class="status-grid">
+                        <div class="status-item">
+                            <span class="status-label">Status:</span>
+                            <span id="monitoringStatus" class="status status--info">Stopped</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Last Check:</span>
+                            <span id="lastCheck">Never</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Total Checks:</span>
+                            <span id="totalChecks">0</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Changes Detected:</span>
+                            <span id="changesCount">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Current Status for Integration -->
+            <section class="card mb-24">
+                <div class="card__body">
+                    <h2 class="section-title">Integration Status</h2>
+                    <p class="integration-description">Current status for pipeline integration:</p>
+                    <div class="integration-status">
+                        <pre id="integrationJson">{
+  "hasChanges": false,
+  "lastChangeTime": null,
+  "changeCount": 0,
+  "summary": "No monitoring active"
+}</pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="card mb-24" id="resultsSection" style="display: none;">
+                <div class="card__body">
+                    <h2 class="section-title">Latest Changes</h2>
+                    <div id="latestChanges" class="changes-display"></div>
+                </div>
+            </section>
+
+            <!-- Change History -->
+            <section class="card mb-24" id="historySection" style="display: none;">
+                <div class="card__body">
+                    <h2 class="section-title">Change History</h2>
+                    <div id="changeHistory" class="history-list"></div>
+                </div>
+            </section>
+
+            <!-- Error Display -->
+            <section class="card error-section" id="errorSection" style="display: none;">
+                <div class="card__body">
+                    <h2 class="section-title">Errors</h2>
+                    <div id="errorDisplay" class="error-display"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

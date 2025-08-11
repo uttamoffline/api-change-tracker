@@ -1,0 +1,11 @@
+Approach,Step,Implementation Detail
+Webhooks,1,Configure API to send HTTP POST to Jenkins webhook URL
+Webhooks,2,Install Generic Webhook Trigger plugin in Jenkins
+Webhooks,3,Create Jenkins job with webhook trigger
+Webhooks,4,Add authentication and filtering logic
+Polling,1,Set up scheduled job/cron to call API endpoint
+Polling,2,Compare current response with previous response
+Polling,3,Trigger Jenkins pipeline if changes detected
+Server-Sent Events,1,Implement EventSource client to connect to API stream
+Server-Sent Events,2,Parse incoming events for relevant changes
+Server-Sent Events,3,Trigger Jenkins pipeline via API call when change detected

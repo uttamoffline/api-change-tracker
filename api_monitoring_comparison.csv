@@ -1,0 +1,9 @@
+Approach,Real-time Capability,Resource Usage,Implementation Complexity,Jenkins Integration,Best Use Case
+Webhooks,Near real-time,Low,Medium,Excellent,Event-driven APIs
+Polling (Short interval),Good (1-5 min),High,Low,Excellent,Legacy APIs
+Polling (Long interval),Poor (5+ min),Medium,Low,Good,Non-critical monitoring
+Server-Sent Events (SSE),Real-time,Medium,Medium,Good,Live dashboards
+WebSockets,Real-time,Medium-High,High,Fair,Interactive applications
+Database Triggers,Real-time,Low,High,Good,Database changes
+Event Streaming (Kafka),Real-time,Medium,High,Good,High-volume events
+Change Detection Services,Configurable,Medium,Low,Excellent,Content monitoring
